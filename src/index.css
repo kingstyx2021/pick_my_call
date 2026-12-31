@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #14201a;
+  --color-ash: #52605a;
+  /* The kiosk's paint. */
+  --color-paint: #0b5d3b;
+  --color-pavement: #e9ede7;
+  --color-kerb: #cfd7ce;
+  --color-cut: #c81e2d;
+
+  --font-stencil: 'Saira Stencil One', 'Saira Variable', sans-serif;
+  --font-sans: 'Saira Variable', system-ui, sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 60rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-pavement);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .on-colour :focus-visible {
+    outline-color: currentColor;
+  }
+  ::selection {
+    background: var(--color-paint);
+    color: #ffffff;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+/* A ringing phone turns its umbrella. */
+@utility turning {
+  animation: turn 5s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Agora puts its own box and video inside ours. */
+.video-box > div,
+.video-box video {
+  background: transparent !important;
+}
